@@ -1,6 +1,6 @@
 # Template file for 'librewolf'
 pkgname=librewolf
-version=161.0
+version=161.0.1
 revision=1
 _rev=1
 wrksrc=${pkgname}-${version}-${_rev}
@@ -10,7 +10,7 @@ maintainer="index <index@mailbox.org>"
 license="GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND MPL-2.0"
 homepage="https://librewolf.dev"
 distfiles="https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/${version}-${_rev}/${pkgname}-${version}-${_rev}.source.tar.gz"
-checksum=81646ff5d0fda58239270ede958bd6655f502b2e3891cc7e9ce95c33629640d3
+checksum=2100e25450eac88c9bd80ac5ef70fd565ecca2f7b43bd8daea81c89cf5bbeb27
 
 lib32disabled=yes
 
