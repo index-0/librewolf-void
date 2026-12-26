@@ -95,6 +95,7 @@ jobs:
             void-packages/hostdir/binpkgs/*-repodata
   release:
     needs: build
+    if: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
