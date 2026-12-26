@@ -58,6 +58,7 @@ jobs:
           XBPS_TARGET_ARCH: ${{ matrix.target }}
         run: |
           export PATH="/opt/xbps/usr/bin/:$PATH"
+          vmstat -t 30 &
           cd void-packages
           if [[ "${{ matrix.host }}" == "${{ matrix.target }}" ]]; then
             ./xbps-src -A ${{ matrix.host }} binary-bootstrap
@@ -66,6 +67,13 @@ jobs:
             ./xbps-src -a ${{ matrix.target }} -A ${{ matrix.host }} binary-bootstrap
             ./xbps-src pkg -j4 -a ${{ matrix.target }} -A ${{ matrix.host }} librewolf
           fi
+      - name: diagnose
+        if: failure()
+        run: |
+          free -h
+          df -h
+          sudo dmesg
+          sudo journalctl -b
       - name: sign
         env:
           XBPS_PASSPHRASE: ${{ secrets.SIGN_PASS }}
