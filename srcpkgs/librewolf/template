@@ -31,10 +31,6 @@ depends="nss>=3.129 nspr>=4.39 desktop-file-utils hicolor-icon-theme pciutils li
 build_options="alsa jack dbus pulseaudio xscreensaver sndio wayland lto pgo clang wasi debug"
 build_options_default="alsa jack dbus pulseaudio xscreensaver sndio wayland clang wasi"
 
-if [ "$XBPS_WORDSIZE" != "32" ]; then
-	build_options_default+=" debug"
-fi
-
 desc_option_lto="Enable Link Time Optimization"
 desc_option_pgo="Enable Profile-guided Optimization"
 desc_option_clang="Build with clang"
